@@ -5,6 +5,7 @@ export type Player = {
   full_name: string;
   category: string;
   district: string;
+  state: string | null;
   club_name: string | null;
   created_at: string;
 };
@@ -31,6 +32,7 @@ export default function PlayersTable({ players }: { players: Player[] | null }) 
                 <th className="px-4 py-3">Player</th>
                 <th className="px-4 py-3">Category</th>
                 <th className="px-4 py-3">District</th>
+                <th className="px-4 py-3">State</th>
                 <th className="px-4 py-3">Club</th>
                 <th className="px-4 py-3">Registered</th>
               </tr>
@@ -42,6 +44,7 @@ export default function PlayersTable({ players }: { players: Player[] | null }) 
                   <td className="px-4 py-3 font-medium">{p.full_name}</td>
                   <td className="px-4 py-3">{p.category}</td>
                   <td className="px-4 py-3">{p.district}</td>
+                  <td className="px-4 py-3">{p.state || "—"}</td>
                   <td className="px-4 py-3">{p.club_name || "—"}</td>
                   <td className="px-4 py-3 text-slate-500">{formatDate(p.created_at)}</td>
                 </tr>

@@ -16,7 +16,7 @@ class RegistrationController extends Controller
         $event = Event::where('slug', $slug)->where('is_published', true)->firstOrFail();
 
         return $event->registrations()->orderByDesc('id')
-            ->get(['id', 'full_name', 'category', 'district', 'club_name', 'created_at']);
+            ->get(['id', 'full_name', 'category', 'district', 'state', 'club_name', 'created_at']);
     }
 
     public function store(Request $request, string $slug)
@@ -41,6 +41,7 @@ class RegistrationController extends Controller
             'phone' => ['required', 'regex:/^[0-9+\-\s]{10,15}$/'],
             'address' => 'required|string|max:255',
             'district' => 'required|string|max:100',
+            'state' => ['required', Rule::in(\App\Support\States::LIST)],
             'club_name' => 'nullable|string|max:150',
             'coach_name' => 'nullable|string|max:100',
             'experience_level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced', 'professional'])],

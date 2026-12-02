@@ -6,6 +6,17 @@ import { API_URL } from "@/lib/api";
 
 type Errors = Record<string, string[]>;
 
+const STATES = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa",
+  "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",
+  "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland",
+  "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+  "Uttar Pradesh", "Uttarakhand", "West Bengal",
+  "Andaman and Nicobar Islands", "Chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir",
+  "Ladakh", "Lakshadweep", "Puducherry",
+];
+
 const input =
   "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500";
 
@@ -135,6 +146,14 @@ export default function RegistrationForm({
         </div>
         <Field label="District" name="district" errors={errors} required>
           <input name="district" required className={input} />
+        </Field>
+        <Field label="State" name="state" errors={errors} required>
+          <select name="state" required defaultValue="" className={input}>
+            <option value="" disabled>Select state</option>
+            {STATES.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
         </Field>
       </fieldset>
 
