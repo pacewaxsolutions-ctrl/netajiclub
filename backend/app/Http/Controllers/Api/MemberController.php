@@ -12,7 +12,22 @@ class MemberController extends Controller
 {
     public function index()
     {
-        return Member::orderByDesc('id')->get(['id', 'name', 'phone', 'created_at']);
+        return Member::orderByDesc('id')->get(['id', 'name', 'phone', 'created_at'])
+            ->map(fn (Member $m) => [
+                'id' => $m->id,
+                'name' => $m->name,
+                'phone' => $this->maskPhone($m->phone),
+                'created_at' => $m->created_at,
+            ]);
+    }
+
+    private function maskPhone(string $phone): string
+    {
+        $digits = preg_replace('/\D/', '', $phone);
+
+        return strlen($digits) > 4
+            ? substr($digits, 0, 2).str_repeat('•', strlen($digits) - 4).substr($digits, -2)
+            : str_repeat('•', strlen($digits));
     }
 
     public function store(Request $request)
