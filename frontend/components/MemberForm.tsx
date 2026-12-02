@@ -74,11 +74,26 @@ export default function MemberForm() {
       {message && (
         <p className="rounded-lg bg-red-50 p-2 text-xs text-red-700">{message}</p>
       )}
-      <label className="block text-sm font-medium">
-        Name
-        <input name="name" required className={input} />
-        {err("name")}
-      </label>
+      <div className="grid grid-cols-3 gap-3">
+        <label className="col-span-2 block text-sm font-medium">
+          Name
+          <input name="name" required className={input} />
+          {err("name")}
+        </label>
+        <label className="block text-sm font-medium">
+          Age
+          <input
+            type="number"
+            name="age"
+            min={5}
+            max={100}
+            inputMode="numeric"
+            required
+            className={input}
+          />
+          {err("age")}
+        </label>
+      </div>
       <div className="grid grid-cols-2 gap-3">
         <label className="block text-sm font-medium">
           Phone
