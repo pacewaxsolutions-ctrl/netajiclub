@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { apiGet, formatDate, type ClubEvent } from "@/lib/api";
 
@@ -16,7 +17,20 @@ export default async function Events() {
       )}
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {events?.map((e) => (
-          <div key={e.id} className="rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div key={e.id} className="overflow-hidden rounded-xl border border-slate-200 shadow-sm">
+            {e.image && (
+              <Link href={`/events/${e.slug}`}>
+                <Image
+                  src={e.image}
+                  alt={e.title}
+                  width={1400}
+                  height={1123}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="h-auto w-full"
+                />
+              </Link>
+            )}
+            <div className="p-6">
             <h2 className="text-xl font-semibold text-orange-600">{e.title}</h2>
             <p className="mt-1 text-sm text-slate-500">
               {formatDate(e.starts_on)} – {formatDate(e.ends_on)} · {e.venue}
@@ -31,6 +45,7 @@ export default async function Events() {
             >
               View &amp; Register
             </Link>
+            </div>
           </div>
         ))}
       </div>

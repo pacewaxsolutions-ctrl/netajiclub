@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { apiGet, formatDate, type ClubEvent } from "@/lib/api";
 import RegistrationForm from "@/components/RegistrationForm";
@@ -19,7 +20,18 @@ export default async function EventDetail({
       <p className="mt-2 text-slate-600">
         {formatDate(event.starts_on)} – {formatDate(event.ends_on)} · {event.venue}
       </p>
-      <p className="mt-4 whitespace-pre-line text-slate-700">{event.description}</p>
+      {event.image && (
+        <Image
+          src={event.image}
+          alt={event.title}
+          width={1400}
+          height={1123}
+          priority
+          sizes="(min-width: 896px) 896px, 100vw"
+          className="mt-6 h-auto w-full rounded-xl shadow-md"
+        />
+      )}
+      <p className="mt-6 whitespace-pre-line text-slate-700">{event.description}</p>
 
       <dl className="mt-6 grid grid-cols-2 gap-4 rounded-xl bg-orange-50 p-6 text-sm sm:grid-cols-3">
         <div>

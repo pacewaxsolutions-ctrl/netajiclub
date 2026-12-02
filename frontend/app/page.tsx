@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { apiGet, formatDate, type ClubEvent, type NewsItem } from "@/lib/api";
 import MemberForm from "@/components/MemberForm";
@@ -40,8 +41,21 @@ export default async function Home() {
           {events.map((e) => (
             <div
               key={e.id}
-              className="flex flex-col rounded-xl border-t-4 border-orange-500 bg-white p-6 shadow-md"
+              className="flex flex-col overflow-hidden rounded-xl border-t-4 border-orange-500 bg-white shadow-md"
             >
+              {e.image && (
+                <Link href={`/events/${e.slug}`}>
+                  <Image
+                    src={e.image}
+                    alt={e.title}
+                    width={1400}
+                    height={1123}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                </Link>
+              )}
+              <div className="flex flex-1 flex-col p-6">
               <h3 className="text-xl font-bold">{e.title}</h3>
               <p className="mt-1 text-sm text-slate-500">
                 {formatDate(e.starts_on)} – {formatDate(e.ends_on)} · {e.venue}
@@ -56,6 +70,7 @@ export default async function Home() {
               >
                 Register now
               </Link>
+              </div>
             </div>
           ))}
         </div>

@@ -13,6 +13,7 @@ export type ClubEvent = {
   slug: string;
   summary: string;
   description: string | null;
+  image: string | null;
   venue: string;
   starts_on: string;
   ends_on: string;
