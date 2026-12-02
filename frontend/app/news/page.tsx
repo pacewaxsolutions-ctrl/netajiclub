@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { apiGet, formatDate, type NewsItem } from "@/lib/api";
 
-export const metadata = { title: "News | Netaji Youth Club" };
+export const metadata = { title: "News | Netaji Club, Hulurisingha" };
 
 export default async function News() {
   const news = await apiGet<NewsItem[]>("/news");

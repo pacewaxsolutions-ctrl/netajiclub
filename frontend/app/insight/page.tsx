@@ -1,4 +1,4 @@
-export const metadata = { title: "Insight | Netaji Youth Club" };
+export const metadata = { title: "Insight | Netaji Club, Hulurisingha" };
 
 const stats = [
   { label: "Active members", value: "1,200+" },

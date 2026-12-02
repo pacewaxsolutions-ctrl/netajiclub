@@ -14,7 +14,7 @@ export default function Header() {
     <header className="sticky top-0 z-10 bg-slate-900 text-white shadow">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link href="/" className="text-xl font-extrabold uppercase tracking-wide">
-          Netaji <span className="text-orange-500">Youth</span> Club
+          Netaji <span className="text-orange-500">Club</span>, Hulurisingha
         </Link>
         <nav className="flex flex-wrap gap-4 text-sm font-semibold uppercase tracking-wide">
           {links.map((l) => (

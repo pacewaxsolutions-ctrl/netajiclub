@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { apiGet, formatDate, type ClubEvent } from "@/lib/api";
 
-export const metadata = { title: "Events | Netaji Youth Club" };
+export const metadata = { title: "Events | Netaji Club, Hulurisingha" };
 
 export default async function Events() {
   const events = await apiGet<ClubEvent[]>("/events");

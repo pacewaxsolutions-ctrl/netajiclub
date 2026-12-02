@@ -15,17 +15,13 @@ export default async function Home() {
               Youth • Sports • Community
             </p>
             <h1 className="mt-4 text-4xl font-extrabold uppercase leading-tight sm:text-6xl">
-              Netaji <span className="text-orange-400">Youth</span> Club
+              Netaji <span className="text-orange-400">Club</span>
+              <span className="block text-2xl text-slate-200 sm:text-4xl">Hulurisingha</span>
             </h1>
             <p className="mt-4 max-w-lg text-lg text-slate-200">
               Where young talent plays, learns and leads. Join our growing family
               of athletes, volunteers and changemakers.
             </p>
-            <div className="mt-6 flex gap-6 text-sm">
-              <div><span className="block text-2xl font-extrabold text-orange-400">1,200+</span>Members</div>
-              <div><span className="block text-2xl font-extrabold text-orange-400">45</span>Tournaments</div>
-              <div><span className="block text-2xl font-extrabold text-orange-400">18</span>Coaches</div>
-            </div>
           </div>
           <MemberForm />
         </div>

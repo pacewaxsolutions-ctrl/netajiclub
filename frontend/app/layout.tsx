@@ -10,9 +10,9 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Netaji Youth Club",
+  title: "Netaji Club, Hulurisingha",
   description:
-    "Netaji Youth Club — sports, community and events. Register for the State Level Badminton Championship.",
+    "Netaji Club, Hulurisingha — sports, community and events. Register for the State Level Badminton Championship.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
