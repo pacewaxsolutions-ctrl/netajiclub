@@ -8,8 +8,12 @@ export default async function Home() {
 
   return (
     <>
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-orange-600 py-16 text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
+      <section
+        className="relative bg-slate-900 bg-cover bg-center py-16 text-white"
+        style={{ backgroundImage: "url(/hero.jpg)" }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/25 to-slate-900/60" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2">
           <div>
             <p className="inline-block rounded-full bg-orange-500 px-3 py-1 text-xs font-bold uppercase tracking-widest">
               Youth • Sports • Community

@@ -1,5 +1,11 @@
+// Server: talk to Laravel directly (internal URL if set).
+// Browser: NEXT_PUBLIC_API_URL if set, otherwise same-origin "/api" (proxied).
 export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
+  typeof window === "undefined"
+    ? (process.env.INTERNAL_API_URL ??
+      process.env.NEXT_PUBLIC_API_URL ??
+      "http://localhost:8000/api")
+    : (process.env.NEXT_PUBLIC_API_URL ?? "/api");
 
 export type ClubEvent = {
   id: number;
