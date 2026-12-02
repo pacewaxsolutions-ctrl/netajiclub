@@ -126,11 +126,8 @@ export default function RegistrationForm({
           <input type="date" name="date_of_birth" required className={input} />
         </Field>
         <Field label="Gender" name="gender" errors={errors} required>
-          <select name="gender" required defaultValue="" className={input}>
-            <option value="" disabled>Select</option>
+          <select name="gender" required defaultValue="male" className={input}>
             <option value="male">Male</option>
-            <option value="female">Female</option>
-            <option value="other">Other</option>
           </select>
         </Field>
         <Field label="Email" name="email" errors={errors} required>
@@ -187,8 +184,8 @@ export default function RegistrationForm({
         <Field label="Coach name" name="coach_name" errors={errors}>
           <input name="coach_name" className={input} />
         </Field>
-        <Field label="Doubles partner (if any)" name="partner_name" errors={errors}>
-          <input name="partner_name" className={input} />
+        <Field label="Doubles partner's full name" name="partner_name" errors={errors} required>
+          <input name="partner_name" required className={input} />
         </Field>
       </fieldset>
 

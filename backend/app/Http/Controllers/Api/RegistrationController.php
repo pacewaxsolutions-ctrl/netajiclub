@@ -16,7 +16,7 @@ class RegistrationController extends Controller
         $event = Event::where('slug', $slug)->where('is_published', true)->firstOrFail();
 
         return $event->registrations()->orderByDesc('id')
-            ->get(['id', 'full_name', 'category', 'district', 'state', 'club_name', 'created_at']);
+            ->get(['id', 'full_name', 'partner_name', 'category', 'district', 'state', 'club_name', 'created_at']);
     }
 
     public function store(Request $request, string $slug)
@@ -35,7 +35,7 @@ class RegistrationController extends Controller
             'full_name' => 'required|string|max:100',
             'father_name' => 'required|string|max:100',
             'date_of_birth' => 'required|date|before:today|after:1940-01-01',
-            'gender' => ['required', Rule::in(['male', 'female', 'other'])],
+            'gender' => ['required', Rule::in(['male'])], // Men's Doubles only
             'category' => ['required', Rule::in($event->categories ?? [])],
             'email' => 'required|email|max:150',
             'phone' => ['required', 'regex:/^[0-9+\-\s]{10,15}$/'],
@@ -45,7 +45,7 @@ class RegistrationController extends Controller
             'club_name' => 'nullable|string|max:150',
             'coach_name' => 'nullable|string|max:100',
             'experience_level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced', 'professional'])],
-            'partner_name' => 'nullable|string|max:100',
+            'partner_name' => 'required|string|max:100', // doubles: every entry has a partner
             'emergency_contact_name' => 'required|string|max:100',
             'emergency_contact_phone' => ['required', 'regex:/^[0-9+\-\s]{10,15}$/'],
             'medical_notes' => 'nullable|string|max:1000',

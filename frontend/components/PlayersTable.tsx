@@ -3,6 +3,7 @@ import { formatDate } from "@/lib/api";
 export type Player = {
   id: number;
   full_name: string;
+  partner_name: string | null;
   category: string;
   district: string;
   state: string | null;
@@ -30,6 +31,7 @@ export default function PlayersTable({ players }: { players: Player[] | null }) 
               <tr>
                 <th className="px-4 py-3">#</th>
                 <th className="px-4 py-3">Player</th>
+                <th className="px-4 py-3">Partner</th>
                 <th className="px-4 py-3">Category</th>
                 <th className="px-4 py-3">District</th>
                 <th className="px-4 py-3">State</th>
@@ -42,6 +44,7 @@ export default function PlayersTable({ players }: { players: Player[] | null }) 
                 <tr key={p.id} className="border-t border-slate-200">
                   <td className="px-4 py-3 text-slate-500">{i + 1}</td>
                   <td className="px-4 py-3 font-medium">{p.full_name}</td>
+                  <td className="px-4 py-3">{p.partner_name || "—"}</td>
                   <td className="px-4 py-3">{p.category}</td>
                   <td className="px-4 py-3">{p.district}</td>
                   <td className="px-4 py-3">{p.state || "—"}</td>
