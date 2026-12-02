@@ -16,7 +16,7 @@ class RegistrationController extends Controller
         $event = Event::where('slug', $slug)->where('is_published', true)->firstOrFail();
 
         return $event->registrations()->orderByDesc('id')
-            ->get(['id', 'full_name', 'partner_name', 'category', 'district', 'state', 'club_name', 'created_at']);
+            ->get(['id', 'full_name', 'partner_name', 'category', 'district', 'state', 'club_name', 'status', 'created_at']);
     }
 
     public function store(Request $request, string $slug)

@@ -4,12 +4,21 @@ namespace Database\Seeders;
 
 use App\Models\Event;
 use App\Models\News;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Admin who can mark registrations as paid. Credentials come from env vars.
+        if (env('ADMIN_EMAIL') && env('ADMIN_PASSWORD')) {
+            User::updateOrCreate(
+                ['email' => env('ADMIN_EMAIL')],
+                ['name' => env('ADMIN_NAME', 'Club Admin'), 'password' => env('ADMIN_PASSWORD')],
+            );
+        }
+
         Event::updateOrCreate(['slug' => 'state-level-badminton-championship'], [
             'title' => 'State Level Badminton Championship',
             'summary' => 'Netaji Club, Hulurisinga, Angul presents the State Level Open Sky Badminton Tournament — Men\'s Doubles. Approved by ADUBA and OSBA.',

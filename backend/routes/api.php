@@ -17,4 +17,13 @@ Route::post('/members',[\App\Http\Controllers\Api\MemberController::class, 'stor
 Route::get('/news',[NewsController::class, 'index']);
 Route::get('/news/{slug}', [NewsController::class, 'show']);
 
+Route::post('/admin/login', [\App\Http\Controllers\Api\AdminController::class, 'login'])
+    ->middleware('throttle:5,1');
+
+Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
+    Route::post('/logout', [\App\Http\Controllers\Api\AdminController::class, 'logout']);
+    Route::get('/registrations', [\App\Http\Controllers\Api\AdminController::class, 'registrations']);
+    Route::patch('/registrations/{registration}', [\App\Http\Controllers\Api\AdminController::class, 'updateStatus']);
+});
+
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');

@@ -8,6 +8,7 @@ export type Player = {
   district: string;
   state: string | null;
   club_name: string | null;
+  status: "pending" | "paid";
   created_at: string;
 };
 
@@ -37,6 +38,7 @@ export default function PlayersTable({ players }: { players: Player[] | null }) 
                 <th className="px-4 py-3">State</th>
                 <th className="px-4 py-3">Club</th>
                 <th className="px-4 py-3">Registered</th>
+                <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -50,6 +52,17 @@ export default function PlayersTable({ players }: { players: Player[] | null }) 
                   <td className="px-4 py-3">{p.state || "—"}</td>
                   <td className="px-4 py-3">{p.club_name || "—"}</td>
                   <td className="px-4 py-3 text-slate-500">{formatDate(p.created_at)}</td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        p.status === "paid"
+                          ? "bg-green-100 text-green-800"
+                          : "bg-amber-100 text-amber-800"
+                      }`}
+                    >
+                      {p.status === "paid" ? "Paid" : "Pending"}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
