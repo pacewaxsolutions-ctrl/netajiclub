@@ -3,7 +3,10 @@
 return [
     'paths' => ['api/*'],
     'allowed_methods' => ['*'],
-    'allowed_origins' => array_filter(explode(',', env('FRONTEND_URLS', 'http://localhost:3000'))),
+    'allowed_origins' => array_values(array_filter(array_map(
+        fn ($u) => rtrim(trim($u), '/'),
+        explode(',', env('FRONTEND_URLS', 'http://localhost:3000'))
+    ))),
     'allowed_origins_patterns' => [],
     'allowed_headers' => ['*'],
     'exposed_headers' => [],
