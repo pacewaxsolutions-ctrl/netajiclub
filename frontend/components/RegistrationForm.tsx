@@ -6,7 +6,7 @@ import { API_URL } from "@/lib/api";
 type Errors = Record<string, string[]>;
 
 const input =
-  "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600";
+  "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500";
 
 function Field({
   label,
@@ -81,8 +81,8 @@ export default function RegistrationForm({
 
   if (reference) {
     return (
-      <div className="mt-4 rounded-xl bg-emerald-50 p-6">
-        <h3 className="text-lg font-semibold text-emerald-800">
+      <div className="mt-4 rounded-xl bg-orange-50 p-6">
+        <h3 className="text-lg font-semibold text-orange-700">
           Registration received!
         </h3>
         <p className="mt-2 text-slate-700">
@@ -101,7 +101,7 @@ export default function RegistrationForm({
       )}
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-2 font-semibold text-emerald-700">Player details</legend>
+        <legend className="mb-2 font-semibold text-orange-600">Player details</legend>
         <Field label="Full name" name="full_name" errors={errors} required>
           <input name="full_name" required className={input} />
         </Field>
@@ -136,7 +136,7 @@ export default function RegistrationForm({
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-2 font-semibold text-emerald-700">Playing details</legend>
+        <legend className="mb-2 font-semibold text-orange-600">Playing details</legend>
         <Field label="Category" name="category" errors={errors} required>
           <select name="category" required defaultValue="" className={input}>
             <option value="" disabled>Select category</option>
@@ -174,7 +174,7 @@ export default function RegistrationForm({
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-2 font-semibold text-emerald-700">Emergency &amp; medical</legend>
+        <legend className="mb-2 font-semibold text-orange-600">Emergency &amp; medical</legend>
         <Field label="Emergency contact name" name="emergency_contact_name" errors={errors} required>
           <input name="emergency_contact_name" required className={input} />
         </Field>
@@ -203,7 +203,7 @@ export default function RegistrationForm({
 
       <button
         disabled={loading}
-        className="rounded-lg bg-emerald-600 px-6 py-3 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+        className="rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white hover:bg-orange-600 disabled:opacity-60"
       >
         {loading ? "Submitting…" : "Submit registration"}
       </button>

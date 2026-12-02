@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { apiGet, formatDate, type ClubEvent } from "@/lib/api";
 
-export const metadata = { title: "Events | Netaji Club" };
+export const metadata = { title: "Events | Netaji Youth Club" };
 
 export default async function Events() {
   const events = await apiGet<ClubEvent[]>("/events");
@@ -17,7 +17,7 @@ export default async function Events() {
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {events?.map((e) => (
           <div key={e.id} className="rounded-xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-xl font-semibold text-emerald-700">{e.title}</h2>
+            <h2 className="text-xl font-semibold text-orange-600">{e.title}</h2>
             <p className="mt-1 text-sm text-slate-500">
               {formatDate(e.starts_on)} – {formatDate(e.ends_on)} · {e.venue}
             </p>
@@ -27,7 +27,7 @@ export default async function Events() {
             </p>
             <Link
               href={`/events/${e.slug}`}
-              className="mt-4 inline-block rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="mt-4 inline-block rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600"
             >
               View &amp; Register
             </Link>

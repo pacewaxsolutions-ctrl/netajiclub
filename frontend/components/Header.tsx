@@ -11,14 +11,14 @@ const links = [
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-10 bg-slate-900 text-white shadow">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <Link href="/" className="text-xl font-bold text-emerald-700">
-          Netaji Club
+        <Link href="/" className="text-xl font-extrabold uppercase tracking-wide">
+          Netaji <span className="text-orange-500">Youth</span> Club
         </Link>
-        <nav className="flex flex-wrap gap-4 text-sm font-medium text-slate-700">
+        <nav className="flex flex-wrap gap-4 text-sm font-semibold uppercase tracking-wide">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-emerald-700">
+            <Link key={l.href} href={l.href} className="hover:text-orange-400">
               {l.label}
             </Link>
           ))}

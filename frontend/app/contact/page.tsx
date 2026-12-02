@@ -1,6 +1,6 @@
 import ContactForm from "@/components/ContactForm";
 
-export const metadata = { title: "Contact | Netaji Club" };
+export const metadata = { title: "Contact | Netaji Youth Club" };
 
 export default function Contact() {
   return (
@@ -11,7 +11,7 @@ export default function Contact() {
           Questions about membership, coaching or events? Send us a message.
         </p>
         <ul className="mt-6 space-y-2 text-sm text-slate-600">
-          <li>📍 Netaji Club, Main Road</li>
+          <li>📍 Netaji Youth Club, Main Road</li>
           <li>📞 +91 00000 00000</li>
           <li>✉️ info@netajiclub.example</li>
         </ul>

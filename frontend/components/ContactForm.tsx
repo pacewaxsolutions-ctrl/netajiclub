@@ -4,7 +4,7 @@ import { useState } from "react";
 import { API_URL } from "@/lib/api";
 
 const input =
-  "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600";
+  "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -50,11 +50,11 @@ export default function ContactForm() {
         <textarea name="message" rows={5} required className={input} />
       </label>
       {status && (
-        <p className={status.ok ? "text-emerald-700" : "text-red-600"}>{status.text}</p>
+        <p className={status.ok ? "text-orange-600" : "text-red-600"}>{status.text}</p>
       )}
       <button
         disabled={loading}
-        className="rounded-lg bg-emerald-600 px-6 py-3 font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+        className="rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white hover:bg-orange-600 disabled:opacity-60"
       >
         {loading ? "Sending…" : "Send message"}
       </button>

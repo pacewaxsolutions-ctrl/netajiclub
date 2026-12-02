@@ -10,7 +10,9 @@ Route::get('/events', [EventController::class, 'index']);
 Route::get('/events/{slug}', [EventController::class, 'show']);
 Route::post('/events/{slug}/register', [RegistrationController::class, 'store'])->middleware('throttle:10,1');
 
-Route::get('/news', [NewsController::class, 'index']);
+Route::post('/members', [\App\Http\Controllers\Api\MemberController::class, 'store'])->middleware('throttle:10,1');
+
+Route::get('/news',[NewsController::class, 'index']);
 Route::get('/news/{slug}', [NewsController::class, 'show']);
 
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');

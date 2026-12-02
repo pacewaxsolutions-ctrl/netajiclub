@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-slate-50 py-8 text-center text-sm text-slate-600">
-      © 2026 Netaji Club. All rights reserved.
+    <footer className="mt-16 bg-slate-900 py-8 text-center text-sm text-slate-300">
+      © 2026 Netaji Youth Club. Play. Learn. Lead.
     </footer>
   );
 }

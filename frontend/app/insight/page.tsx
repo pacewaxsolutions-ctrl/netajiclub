@@ -1,4 +1,4 @@
-export const metadata = { title: "Insight | Netaji Club" };
+export const metadata = { title: "Insight | Netaji Youth Club" };
 
 const stats = [
   { label: "Active members", value: "1,200+" },
@@ -29,8 +29,8 @@ export default function Insight() {
       <p className="mt-2 text-slate-600">The club in numbers and ideas.</p>
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl bg-emerald-50 p-6 text-center">
-            <div className="text-3xl font-bold text-emerald-700">{s.value}</div>
+          <div key={s.label} className="rounded-xl bg-orange-50 p-6 text-center">
+            <div className="text-3xl font-bold text-orange-600">{s.value}</div>
             <div className="mt-1 text-sm text-slate-600">{s.label}</div>
           </div>
         ))}

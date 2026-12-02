@@ -19,7 +19,7 @@ export default async function EventDetail({
       </p>
       <p className="mt-4 whitespace-pre-line text-slate-700">{event.description}</p>
 
-      <dl className="mt-6 grid grid-cols-2 gap-4 rounded-xl bg-emerald-50 p-6 text-sm sm:grid-cols-3">
+      <dl className="mt-6 grid grid-cols-2 gap-4 rounded-xl bg-orange-50 p-6 text-sm sm:grid-cols-3">
         <div>
           <dt className="text-slate-500">Entry fee</dt>
           <dd className="font-semibold">₹{event.entry_fee}</dd>
@@ -37,7 +37,9 @@ export default async function EventDetail({
         </div>
       </dl>
 
-      <h2 className="mt-12 text-2xl font-bold">Player Admission Form</h2>
+      <h2 id="register" className="mt-12 scroll-mt-20 text-2xl font-bold">
+        Player Admission Form
+      </h2>
       {event.registration_open ? (
         <RegistrationForm slug={event.slug} categories={event.categories} />
       ) : (
