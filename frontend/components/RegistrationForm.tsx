@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { API_URL } from "@/lib/api";
 
 type Errors = Record<string, string[]>;
@@ -42,6 +43,7 @@ export default function RegistrationForm({
   slug: string;
   categories: string[];
 }) {
+  const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
@@ -68,6 +70,7 @@ export default function RegistrationForm({
       if (res.ok) {
         setReference(data.reference);
         form.reset();
+        router.refresh(); // reload the players table below
       } else {
         setErrors(data.errors ?? {});
         setMessage(data.message ?? "Something went wrong.");
@@ -138,7 +141,12 @@ export default function RegistrationForm({
       <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend className="mb-2 font-semibold text-orange-600">Playing details</legend>
         <Field label="Category" name="category" errors={errors} required>
-          <select name="category" required defaultValue="" className={input}>
+          <select
+            name="category"
+            required
+            defaultValue={categories.includes("Men Doubles") ? "Men Doubles" : ""}
+            className={input}
+          >
             <option value="" disabled>Select category</option>
             {categories.map((c) => (
               <option key={c}>{c}</option>
@@ -162,14 +170,6 @@ export default function RegistrationForm({
         </Field>
         <Field label="Doubles partner (if any)" name="partner_name" errors={errors}>
           <input name="partner_name" className={input} />
-        </Field>
-        <Field label="T-shirt size" name="tshirt_size" errors={errors} required>
-          <select name="tshirt_size" required defaultValue="" className={input}>
-            <option value="" disabled>Select</option>
-            {["S", "M", "L", "XL", "XXL"].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
         </Field>
       </fieldset>
 

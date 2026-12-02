@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { apiGet, formatDate, type ClubEvent } from "@/lib/api";
 import RegistrationForm from "@/components/RegistrationForm";
+import PlayersTable, { type Player } from "@/components/PlayersTable";
 
 export default async function EventDetail({
   params,
@@ -10,6 +11,7 @@ export default async function EventDetail({
   const { slug } = await params;
   const event = await apiGet<ClubEvent>(`/events/${slug}`);
   if (!event) notFound();
+  const players = await apiGet<Player[]>(`/events/${slug}/registrations`);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
@@ -47,6 +49,8 @@ export default async function EventDetail({
           Registration for this event is closed.
         </p>
       )}
+
+      <PlayersTable players={players} />
     </div>
   );
 }

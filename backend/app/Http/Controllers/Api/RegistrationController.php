@@ -10,6 +10,15 @@ use Illuminate\Validation\Rule;
 
 class RegistrationController extends Controller
 {
+    /** Public list of players: no contact details are exposed. */
+    public function index(string $slug)
+    {
+        $event = Event::where('slug', $slug)->where('is_published', true)->firstOrFail();
+
+        return $event->registrations()->orderByDesc('id')
+            ->get(['id', 'full_name', 'category', 'district', 'club_name', 'created_at']);
+    }
+
     public function store(Request $request, string $slug)
     {
         $event = Event::where('slug', $slug)->where('is_published', true)->firstOrFail();
@@ -36,7 +45,6 @@ class RegistrationController extends Controller
             'coach_name' => 'nullable|string|max:100',
             'experience_level' => ['required', Rule::in(['beginner', 'intermediate', 'advanced', 'professional'])],
             'partner_name' => 'nullable|string|max:100',
-            'tshirt_size' => ['required', Rule::in(['S', 'M', 'L', 'XL', 'XXL'])],
             'emergency_contact_name' => 'required|string|max:100',
             'emergency_contact_phone' => ['required', 'regex:/^[0-9+\-\s]{10,15}$/'],
             'medical_notes' => 'nullable|string|max:1000',
