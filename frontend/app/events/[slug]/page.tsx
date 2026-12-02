@@ -2,7 +2,29 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { apiGet, formatDate, type ClubEvent } from "@/lib/api";
 import RegistrationForm from "@/components/RegistrationForm";
+import ShareButtons from "@/components/ShareButtons";
 import PlayersTable, { type Player } from "@/components/PlayersTable";
+
+// Rich previews (poster + title) when the link is shared on Facebook / WhatsApp.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const event = await apiGet<ClubEvent>(`/events/${slug}`);
+  if (!event) return {};
+  return {
+    title: `${event.title} | Netaji Club, Hulurisingha`,
+    description: event.summary,
+    openGraph: {
+      title: event.title,
+      description: event.summary,
+      type: "website",
+      images: event.image ? [{ url: event.image, width: 1400, height: 1123 }] : [],
+    },
+  };
+}
 
 export default async function EventDetail({
   params,
@@ -32,6 +54,8 @@ export default async function EventDetail({
         />
       )}
       <p className="mt-6 whitespace-pre-line text-slate-700">{event.description}</p>
+
+      <ShareButtons title={event.title} />
 
       <dl className="mt-6 grid grid-cols-2 gap-4 rounded-xl bg-orange-50 p-6 text-sm sm:grid-cols-3">
         <div>
