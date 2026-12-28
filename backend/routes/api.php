@@ -24,6 +24,7 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::post('/logout', [\App\Http\Controllers\Api\AdminController::class, 'logout']);
     Route::get('/registrations', [\App\Http\Controllers\Api\AdminController::class, 'registrations']);
     Route::patch('/registrations/{registration}', [\App\Http\Controllers\Api\AdminController::class, 'updateStatus']);
+    Route::delete('/registrations/{registration}', [\App\Http\Controllers\Api\AdminController::class, 'destroy']);
 });
 
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');

@@ -11,6 +11,8 @@ export default function AdminTable({ initial }: { initial: AdminRegistration[] }
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Row waiting for a second click before it is deleted.
+  const [confirming, setConfirming] = useState<number | null>(null);
 
   const paid = rows.filter((r) => r.status === "paid").length;
   const q = query.trim().toLowerCase();
@@ -41,6 +43,25 @@ export default function AdminTable({ initial }: { initial: AdminRegistration[] }
       setError("Could not update the status. Please try again.");
     } finally {
       setBusy(null);
+    }
+  }
+
+  async function remove(id: number) {
+    setBusy(id);
+    setError(null);
+    try {
+      const res = await fetch(`/admin/registrations/${id}`, { method: "DELETE" });
+      if (res.status === 401) {
+        router.push("/admin/login");
+        return;
+      }
+      if (!res.ok) throw new Error();
+      setRows((rs) => rs.filter((r) => r.id !== id));
+    } catch {
+      setError("Could not delete the registration. Please try again.");
+    } finally {
+      setBusy(null);
+      setConfirming(null);
     }
   }
 
@@ -86,6 +107,7 @@ export default function AdminTable({ initial }: { initial: AdminRegistration[] }
               <th className="px-4 py-3">Email</th>
               <th className="px-4 py-3">Registered</th>
               <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Delete</th>
             </tr>
           </thead>
           <tbody>
@@ -111,11 +133,37 @@ export default function AdminTable({ initial }: { initial: AdminRegistration[] }
                     {r.status === "paid" ? "Paid ✓" : "Pending — mark paid"}
                   </button>
                 </td>
+                <td className="whitespace-nowrap px-4 py-3">
+                  {confirming === r.id ? (
+                    <>
+                      <button
+                        disabled={busy === r.id}
+                        onClick={() => remove(r.id)}
+                        className="rounded-lg bg-red-600 px-3 py-1 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-60"
+                      >
+                        Confirm delete
+                      </button>
+                      <button
+                        onClick={() => setConfirming(null)}
+                        className="ml-2 text-xs font-semibold text-slate-600 hover:underline"
+                      >
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => setConfirming(r.id)}
+                      className="rounded-lg border border-red-200 px-3 py-1 text-xs font-bold text-red-700 hover:bg-red-50"
+                    >
+                      Delete
+                    </button>
+                  )}
+                </td>
               </tr>
             ))}
             {shown.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-6 text-center text-slate-500">
+                <td colSpan={8} className="px-4 py-6 text-center text-slate-500">
                   No registrations found.
                 </td>
               </tr>

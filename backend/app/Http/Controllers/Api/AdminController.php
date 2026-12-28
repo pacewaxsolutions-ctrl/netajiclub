@@ -57,4 +57,11 @@ class AdminController extends Controller
 
         return response()->json(['id' => $registration->id, 'status' => $registration->status]);
     }
+
+    public function destroy(Registration $registration)
+    {
+        $registration->delete();
+
+        return response()->json(['id' => $registration->id, 'deleted' => true]);
+    }
 }
