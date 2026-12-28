@@ -21,7 +21,7 @@ export async function generateMetadata({
       title: event.title,
       description: event.summary,
       type: "website",
-      images: event.image ? [{ url: event.image, width: 1400, height: 1123 }] : [],
+      images: event.image ? [{ url: event.image, width: 1534, height: 1025 }] : [],
     },
   };
 }
@@ -46,8 +46,8 @@ export default async function EventDetail({
         <Image
           src={event.image}
           alt={event.title}
-          width={1400}
-          height={1123}
+          width={1534}
+          height={1025}
           priority
           sizes="(min-width: 896px) 896px, 100vw"
           className="mt-6 h-auto w-full rounded-xl shadow-md"
