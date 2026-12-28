@@ -23,8 +23,8 @@ export default async function Events() {
                 <Image
                   src={e.image}
                   alt={e.title}
-                  width={1400}
-                  height={1123}
+                  width={1534}
+                  height={1025}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="h-auto w-full"
                 />

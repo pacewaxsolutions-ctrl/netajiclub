@@ -21,15 +21,15 @@ class DatabaseSeeder extends Seeder
 
         Event::updateOrCreate(['slug' => 'state-level-badminton-championship'], [
             'title' => 'State Level Badminton Championship',
-            'summary' => 'Netaji Club, Hulurisinga, Angul presents the State Level Open Sky Badminton Tournament — Men\'s Doubles. Approved by ADUBA and OSBA.',
-            'description' => "State Level Open Sky Badminton Tournament, organised by Netaji Club, Hulurisinga, Angul. Approved by ADUBA (Angul District United Badminton Association) and OSBA (Odisha State Badminton Association).\n\nCategory: Only Men's Doubles.\nShuttle: Yonex Mavis 350.\n\nPrizes:\n• Winner — ₹30,000\n• Runner Up — ₹15,000\n• 3rd Prize — ₹5,000\n• Best Player — ₹1,000\n\nEntry fee: ₹500 per person.\nContact for registration: 9853629060, 9668454420.",
-            'image' => '/events/badminton-poster.jpg',
-            'venue' => 'P.K. Badminton Court, near Netaji Club, Hulurisinga, Angul',
+            'summary' => 'Netaji Club, Hulurisingha, Anugola presents the State Level Open Sky Badminton Tournament — Men\'s Doubles.',
+            'description' => "State Level Open Sky Badminton Tournament, organised by Netaji Club, Hulurisingha, Anugola (Regd No. DKL 302/205-81/82).\n\nCategory: Only Men's Doubles.\nShuttle: Yonex Mavis 350.\n\nPrizes:\n• Winner — ₹30,000\n• Runner Up — ₹15,000\n• 3rd Prize — ₹5,000\n• Each Quarter Final — ₹2,000\n• Best Player — ₹1,000\n\nEntry fee: ₹1,000.\nContact for registration: 9668454420, 9348801799, 9853629060.",
+            'image' => '/events/badminton-poster-v2.jpg',
+            'venue' => 'P.K. Badminton Court, near Netaji Club, Hulurisingha, Anugola',
             'starts_on' => '2027-01-14',
             'ends_on' => '2027-01-17',
             'registration_deadline' => '2027-01-05',
             'max_participants' => null,
-            'entry_fee' => 500,
+            'entry_fee' => 1000,
             'categories' => ['Men Doubles'],
         ]);
 
