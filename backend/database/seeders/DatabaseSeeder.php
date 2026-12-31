@@ -22,8 +22,8 @@ class DatabaseSeeder extends Seeder
         Event::updateOrCreate(['slug' => 'state-level-badminton-championship'], [
             'title' => 'State Level Badminton Championship',
             'summary' => 'Netaji Club, Hulurisingha, Anugola presents the State Level Open Sky Badminton Tournament — Men\'s Doubles. Breakfast, lunch and dinner will be provided.',
-            'description' => "State Level Open Sky Badminton Tournament, organised by Netaji Club, Hulurisingha, Anugola (Regd No. DKL 302/205-81/82).\n\nCategory: Only Men's Doubles.\nShuttle: Yonex Mavis 350.\n\nPrizes:\n• Winner — ₹30,000\n• Runner Up — ₹15,000\n• 3rd Prize — ₹5,000\n• Each Quarter Final — ₹2,000\n• Best Player — ₹1,000\n\nBreakfast, lunch and dinner will be provided.\n\nEntry fee: ₹1,000.\nContact for registration: 9668454420, 9348801799, 9853629060.",
-            'image' => '/events/badminton-poster-v2.jpg',
+            'description' => "State Level Open Sky Badminton Tournament, organised by Netaji Club, Hulurisingha, Anugola (Regd No. DKL 302/205-81/82).\n\nCategory: Only Men's Doubles.\nShuttle: Yonex Mavis 350.\n\nPrizes:\n• Winner — ₹30,000\n• Runner Up — ₹15,000\n• 3rd Prize — ₹5,000\n• Each Quarter Final — ₹2,000\n• Best Player — ₹1,000\n\nBreakfast, lunch and dinner will be provided.\n\nEntry fee: ₹1,000.\nContact for registration: 9668454420, 9348801799, 9853362906.",
+            'image' => '/events/badminton-poster-v3.jpg',
             'venue' => 'P.K. Badminton Court, near Netaji Club, Hulurisingha, Anugola',
             'starts_on' => '2027-01-14',
             'ends_on' => '2027-01-17',
